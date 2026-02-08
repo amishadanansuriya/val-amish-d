@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ffb3c7;
+      --bg2:#ffd6e5;
+      --text:#2a2a2a;
+      --yes:#22c55e;
+      --no:#ef4444;
+      --pink:#ff4d7d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 20%, var(--bg2), transparent 60%),
+                  radial-gradient(1200px 800px at 80% 80%, var(--bg1), transparent 60%),
+                  linear-gradient(135deg, #ffe4ec, #ffc1d6);
+      overflow:hidden;
+    }
+
+    /* floating hearts */
+    .heart{
+      position:absolute;
+      width:18px;height:18px;
+      transform: rotate(45deg);
+      background:var(--pink);
+      opacity:.22;
+      animation: floatUp linear infinite;
+      border-radius:4px;
+      pointer-events:none;
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width:18px;height:18px;
+      background:var(--pink);
+      border-radius:50%;
+    }
+    .heart:before{ left:-9px; top:0; }
+    .heart:after { left:0; top:-9px; }
+    @keyframes floatUp{
+      from{ transform:translateY(110vh) rotate(45deg); }
+      to{ transform:translateY(-20vh) rotate(45deg); }
+    }
+
+    .wrap{
+      width:min(920px, 92vw);
+      display:grid;
+      gap:18px;
+      place-items:center;
+      padding:26px;
+      position:relative;
+      z-index:2;
+      text-align:center;
+    }
+
+    /* remove card/box */
+    .card{
+      width:min(760px, 92vw);
+      background:transparent;
+      border:none;
+      border-radius:0;
+      box-shadow:none;
+      padding:0;
+      position:relative;
+    }
+
+    h1{
+      margin:10px 0 6px;
+      font-size:clamp(28px, 4vw, 44px);
+      letter-spacing:.3px;
+    }
+    .sub{
+      margin:0 0 18px;
+      font-size:clamp(14px, 2vw, 18px);
+      opacity:.85;
+      animation: fadeUp .6s ease both;
+      animation-delay: .15s;
+    }
+
+    /* remove stage box */
+    .stage{
+      position:relative;
+      width:100%;
+      height:240px;
+      border-radius:0;
+      background:transparent;
+      border:none;
+      overflow:visible;
+      display:grid;
+      place-items:center;
+    }
+
+    /* emoji float (like the dark theme vibe) */
+    .floatEmoji{
+      animation: floaty 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(255,77,125,.18));
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-8px); }
+    }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    button{
+      border:none;
+      padding:12px 20px;
+      font-size:18px;
+      border-radius:999px;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      touch-action:manipulation;
+      animation: popIn .45s ease both;
+      transform-origin:center;
+    }
+    button:hover{ transform: translateY(-2px) scale(1.03); }
+    button:active{ transform:scale(.97); }
+
+    #yesBtn{
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(34,197,94,.78));
+      color:white;
+      animation-delay: .18s;
+    }
+    #yesBtn:hover{ filter:brightness(1.05); }
+
+    #noBtn{
+      background: linear-gradient(135deg, rgba(239,68,68,1), rgba(239,68,68,.78));
+      color:white;
+      position:absolute;
+      left:50%;
+      top:62%;
+      transform:translate(-50%,-50%);
+      animation-delay: .26s;
+    }
+
+    .hint{
+      margin-top:10px;
+      font-size:14px;
+      opacity:.75;
+      animation: fadeUp .6s ease both;
+      animation-delay: .25s;
+    }
+
+    /* result view animation (fade+up like dark theme pop) */
+    .result{
+      display:none;
+      padding:12px 0 0;
+      animation: fadeUp .6s ease both;
+    }
+    .result .big{
+      font-size:clamp(26px, 3.5vw, 36px);
+      margin:4px 0 10px;
+      animation: popIn .5s ease both;
+    }
+    .quote{
+      font-size:18px;
+      margin:0 auto 14px;
+      opacity:.9;
+      max-width:44ch;
+      animation: fadeUp .6s ease both;
+      animation-delay: .08s;
+    }
+
+    /* remove inner sticker box */
+    .sticker{
+      background:transparent;
+      border:none;
+      box-shadow:none;
+      display:grid;
+      place-items:center;
+      overflow:visible;
+      animation: popIn .55s ease both;
+      animation-delay: .12s;
+    }
+    .small{
+      font-size:14px;
+      opacity:.75;
+      margin-top:8px;
+      animation: fadeUp .6s ease both;
+      animation-delay: .18s;
+    }
+
+    /* signature */
+    .signature{
+      margin-top: 18px;
+      font-size: 13px;
+      opacity: .75;
+      letter-spacing:.2px;
+      animation: fadeUp .7s ease both;
+      animation-delay: .35s;
+    }
+    .signature span{ font-weight:700; }
+
+    /* page animations */
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes popIn{
+      from{ opacity:0; transform: scale(.95); }
+      to{ opacity:1; transform: scale(1); }
+    }
+
+    /* confetti */
+    .confetti{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index: 9999;
+    }
+    .piece{
+      position:absolute;
+      width:10px;height:14px;
+      opacity:.95;
+      animation: fall 1200ms linear forwards;
+      border-radius:3px;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(720deg); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // hearts background
+    for(let i=0;i<18;i++){
+      const h=document.createElement('div');
+      h.className='heart';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = (6 + Math.random()*7) + 's';
+      h.style.animationDelay = (-Math.random()*10) + 's';
+      h.style.opacity = (0.12 + Math.random()*0.22).toFixed(2);
+      document.body.appendChild(h);
+    }
+  </script>
+
+  <div class="wrap">
+    <div class="card">
+      <div id="askView">
+        <h1><span id="typeText"></span> 💖</h1>
+        <p class="sub">I promise snacks, laughs, and extra cute vibes.</p>
+
+        <div class="stage" id="stage">
+          <div class="floatEmoji" style="font-size:54px; opacity:.9;">🌸🐻🍓</div>
+          <button id="noBtn" type="button">No 🙃</button>
+        </div>
+
+        <div class="buttons">
+          <button id="yesBtn" type="button">Yes! 🥰</button>
+        </div>
+
+        <div class="hint" id="hint">Try clicking “No”… if you can 😄</div>
+      </div>
+
+      <div class="result" id="resultView">
+        <div class="big">YAYYY! 💘</div>
+        <p class="quote">“You + Me = my favorite notification.”</p>
+
+        <div class="sticker" aria-hidden="true">
+          <div class="floatEmoji" style="font-size:72px;">🐻‍❄️💝</div>
+        </div>
+
+        <div class="small">Now you officially owe me a selfie + a snack date 😌</div>
+      </div>
+    </div>
+
+    <div class="signature">Made with 💖 by <span>AmishD</span></div>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const hint = document.getElementById('hint');
+
+    const askView = document.getElementById('askView');
+    const resultView = document.getElementById('resultView');
+
+    // Typewriter effect (same vibe as dark theme)
+    const typeEl = document.getElementById('typeText');
+    const text = "Can you be my Valentine?";
+    let i = 0;
+    (function type() {
+      typeEl.textContent = text.slice(0, i++);
+      if (i <= text.length) setTimeout(type, 45);
+    })();
+
+    function moveNoButton() {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const pad = 12;
+      const maxX = stageRect.width - btnRect.width - pad;
+      const maxY = stageRect.height - btnRect.height - pad;
+
+      const x = pad + Math.random() * Math.max(0, maxX - pad);
+      const y = pad + Math.random() * Math.max(0, maxY - pad);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+      noBtn.style.transform = 'none';
+    }
+
+    ['mouseenter','mouseover','pointerdown','touchstart'].forEach(evt => {
+      noBtn.addEventListener(evt, (e) => {
+        e.preventDefault();
+        moveNoButton();
+        hint.textContent = "Hehe nope 😼";
+      }, {passive:false});
+    });
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function confettiBurst() {
+      const layer = document.createElement('div');
+      layer.className = 'confetti';
+      document.body.appendChild(layer);
+
+      const colors = ['#ff4d7d','#ffb3c7','#ffd6e5','#22c55e','#60a5fa','#f59e0b'];
+      for (let k = 0; k < 80; k++) {
+        const p = document.createElement('div');
+        p.className = 'piece';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.top = (-10 - Math.random()*30) + 'vh';
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+        p.style.animationDuration = (900 + Math.random()*900) + 'ms';
+        p.style.transform = `translateY(-20vh) rotate(${Math.random()*360}deg)`;
+        layer.appendChild(p);
+      }
+      setTimeout(() => layer.remove(), 1600);
+    }
+
+    yesBtn.addEventListener('click', () => {
+      confettiBurst();
+      askView.style.display = 'none';
+      resultView.style.display = 'block';
+    });
+
+    window.addEventListener('load', moveNoButton);
+    window.addEventListener('resize', moveNoButton);
+  </script>
+</body>
+</html>
